@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样片分组 · 光影课堂</title>
+<style>
+*{box-sizing:border-box}
+:root{--rust:#96482c;--border:#e4ded5;--dim:#716960;background:#f8f7f3;color:#282521;font:15px/1.6 -apple-system,"PingFang SC",sans-serif}
+body,h1,h2,p{margin:0}button,input,textarea,select{color:inherit;font:inherit}
+button,a,select{cursor:pointer}button,select{background:white;border:1px solid var(--border);padding:8px 14px;border-radius:7px}
+a{color:var(--rust);text-decoration:none}a:hover{text-decoration:underline}
+main,.bar{width:min(1290px,92%);margin:auto}
+header{position:sticky;top:0;z-index:3;background:#faf9f5f7;backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar,.actions,.section-top,.tools,dialog footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:68px;font-size:14px}.bar a{font-weight:600}.actions{gap:10px}
+.primary{color:white;background:var(--rust);border-color:transparent;font-weight:600}button:hover{border-color:var(--rust)}.primary:hover{background:#783b24}
+.intro{padding:40px 0 24px}.kicker{color:var(--rust);text-transform:uppercase;letter-spacing:.17em;font:600 12px system-ui}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4}
+h1{font-size:clamp(30px,3.3vw,48px);letter-spacing:.05em;margin:6px 0 10px}
+p,.count,.tools{color:var(--dim)}.tools{margin-top:18px;flex-wrap:wrap;font-size:14px}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:22px}
+section{padding:20px;background:white;border:1px solid var(--border);border-radius:13px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:88px}
+section.done{border-color:#a8b9a1}
+h2{display:flex;align-items:baseline;font-size:21px;gap:10px}
+h2 b{font:600 17px ui-monospace,monospace;letter-spacing:.04em;color:var(--rust)}
+section small{white-space:nowrap;color:var(--dim);font-size:13px}
+.shots{display:flex;gap:5px;flex-wrap:wrap}
+.shots button{padding:0;position:relative;min-width:0;flex:1 1 18%;border:0;border-radius:5px;overflow:hidden;background:#efede7}
+.shots img{display:block;width:100%;height:clamp(128px,13.7vw,190px);object-fit:contain}
+.shots button:after{content:attr(data-id);position:absolute;bottom:6px;left:6px;padding:1px 5px;background:#1d1816b8;color:white;font:12px/1.5 ui-monospace,monospace;border-radius:4px}
+.shots button:hover{outline:2px solid var(--rust);outline-offset:1px}
+section[data-id="G"],section[data-id="S"]{grid-column:1/-1}
+section:is([data-id="G"],[data-id="S"]) button{flex-basis:8%}
+section p{font-size:13px}
+.name{margin-top:auto;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:14px}
+input,textarea{background:#fcfbf8;border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-size:16px}
+input{width:0;flex:1}input:focus,textarea:focus{outline:2px solid #bd876b}
+textarea{display:block;width:100%;resize:vertical;margin:10px 0}
+main>footer{padding-bottom:68px}
+dialog{max-width:min(92vw,680px);width:100%;border:0;padding:20px;border-radius:14px}
+dialog::backdrop{background:#16130fcc}
+#viewer{max-width:94vw;width:fit-content;color:white;background:#191918;padding:9px}
+#viewer img{display:block;max-width:calc(94vw - 18px);max-height:78svh;margin:auto}
+#viewer footer{padding:12px 5px 4px;flex-wrap:wrap;font-size:13px}
+#viewer button{background:#343331;border:0}
+#status{font-size:13px}#outText{height:40svh}
+[hidden]{display:none!important}
+@media(max-width:900px){#board{grid-template-columns:1fr}.shots img{height:190px}section:is([data-id="G"],[data-id="S"]) button{flex-basis:16%}}
+@media(max-width:560px){.intro{padding-top:24px}.bar{font-size:12px;min-height:56px}.actions{gap:7px}.bar button{padding:7px 9px}
+section{padding:13px;gap:10px}h2{font-size:18px;gap:8px}h2 b{font-size:15px}.shots img{height:133px}
+.shots button,section:is([data-id="G"],[data-id="S"]) button{flex-basis:25%}#viewer footer{gap:6px}button{padding:8px 10px}.tools select{max-width:100%}}
+@media(min-width:561px){
+ .shots:has(button:nth-child(6)) button{flex-basis:29%}
+ .shots:has(button:nth-child(7)) button{flex-basis:22%}
+ .shots:has(button:nth-child(6)) img{height:clamp(107px,9.4vw,143px)}
+ section:is([data-id="G"],[data-id="S"]) .shots button{flex-basis:8%}
+ .shots:not(:has(button:nth-child(4))) img{height:clamp(170px,16vw,238px)}
+}
+@media(min-width:561px) and (max-width:900px){section:is([data-id="G"],[data-id="S"]) .shots button{flex-basis:16%}}
+body:not(.editing) :is(.name,.edit-note,main>footer){display:none}
+section p{margin-top:auto}
+@media(max-width:560px){#count{display:none}}
+</style>
+<header><div class="bar"><a href="index.html#photos">← 样片库</a><span class="count">光影课堂</span></div></header>
+<main>
+<div class="intro">
+<div class="kicker">光影课堂　/　Contact sheets</div>
+<h1>样片分组</h1>
+<p>01–25 组已命名。第 10、17 组在样片库中合并为「毕业照」，这里保留原组号。</p>
+<p>点击照片放大，按左右键切换。左下角保留原样片编号。</p>
+<div class="tools"><select id="jump" aria-label="跳转到分组"><option value="">跳到某一组</option></select></div>
+</div>
+<div id="board"></div>
+
+</main>
+<dialog id="viewer"><img alt="样片放大预览"><footer><button id="prev">上一张</button><span></span><button id="next">下一张</button><button id="close">关闭</button></footer></dialog>
+
+<script src="assets/series.js"></script>
+<script>
+const $=id=>document.getElementById(id),groups=window.portraitGroups;
+let current,frame;
+const path=n=>'assets/photos/'+String(n).padStart(2,'0')+'.jpg';
+const board=$('board'),viewer=$('viewer');
+function preview(group,n){
+ current=group;frame=(n+group.ids.length)%group.ids.length;
+ viewer.querySelector('img').src=path(group.ids[frame]);
+ viewer.querySelector('span').textContent=group.name+'　#'+group.ids[frame]+'　'+(frame+1)+' / '+group.ids.length;
+ if(!viewer.open)viewer.showModal()
+}
+$('prev').onclick=()=>preview(current,frame-1);$('next').onclick=()=>preview(current,frame+1);$('close').onclick=()=>viewer.close();
+viewer.onkeydown=e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+for(const g of groups){
+ const sec=document.createElement('section');sec.dataset.id=g.id;sec.id='set'+g.id;
+ sec.innerHTML='<div class="section-top"><h2><b>'+g.id+'</b>'+g.name+'</h2><small>'+g.ids.length+' 张</small></div><div class="shots"></div>';
+ $('jump').add(new Option(g.id+'　'+g.name,g.id));
+ g.ids.forEach((i,n)=>{
+  const b=document.createElement('button');b.dataset.id='#'+i;b.setAttribute('aria-label','放大样片 '+i);
+  const im=new Image();im.loading="lazy";im.src=path(i);im.alt='样片 '+i;b.append(im);b.onclick=()=>preview(g,n);sec.querySelector('.shots').append(b)
+ });
+ if(g.name!==g.hint){let el=document.createElement('p');el.textContent=g.hint;sec.append(el)}
+ board.append(sec)
+}
+$('jump').onchange=e=>{if(e.target.value)$('set'+e.target.value).scrollIntoView({block:'start'});e.target.value=''};
+</script></html>
